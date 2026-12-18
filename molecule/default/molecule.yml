@@ -38,6 +38,12 @@ provisioner:
             resource: 'nofile'
             value: '65536'
             state: 'present'
+        os_cfg_subuid:
+          - map: 'root:44:1'
+            comment: 'GPU: map ID.'
+        os_cfg_subgid:
+          - map: 'root:44:1'
+            comment: 'GPU: map ID.'
 platforms:
   - name: 'os-default'
     box: 'debian/trixie64'

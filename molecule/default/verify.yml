@@ -84,6 +84,32 @@
         test_state: 'present'
         test_diff: true
 
+    - name: 'Verify | test | /etc/subuid'
+      ansible.builtin.include_role:
+        name: 'r_pufky.data.test'
+        tasks_from: 'copy.yml'
+      vars:
+        test_name: 'Verify | test | /etc/subuid'
+        test_src: 'files/subuid'
+        test_file: '/etc/subuid'
+        test_owner: 'root'
+        test_group: 'root'
+        test_mode: '0644'
+        test_diff: true
+
+    - name: 'Verify | test | /etc/subgid'
+      ansible.builtin.include_role:
+        name: 'r_pufky.data.test'
+        tasks_from: 'copy.yml'
+      vars:
+        test_name: 'Verify | test | /etc/subgid'
+        test_src: 'files/subgid'
+        test_file: '//etc/subgid'
+        test_owner: 'root'
+        test_group: 'root'
+        test_mode: '0644'
+        test_diff: true
+
     - name: 'Verify | filesystem | query skeleton files'
       ansible.builtin.find:
         paths: '/etc/skel'
