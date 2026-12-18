@@ -3,7 +3,7 @@
 # Manage PAM limits (/etc/security/limits.conf).
 ###############################################################################
 
-- name: ' PAM limits | set options'
+- name: 'PAM limits | set options'
   loop: '{{ os_cfg_pam_limits }}'
   loop_control:
     label: '{{

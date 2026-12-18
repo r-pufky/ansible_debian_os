@@ -105,6 +105,63 @@ os_cfg_sysctl: []
 # Default: []
 os_cfg_pam_limits: []
 
+# Manage subordinate user ID mapping.
+#
+# Authorizes a user ID to map ranges of user IDs from its namespace into child
+# namespaces. This effectively maps a user ID from the host system into a
+# container.
+#
+# Clusters require subuid to be the same on all hosts for NFS and migrations.
+#
+# os_cfg_subuid:
+#     list of dict - Subordinate user ID's.
+#   - map: str - Subordinate user ID line ({USER}:{ID}:{LENGTH}).
+#         Special Case:
+#             user: str or int - ID of the host user typically launching the
+#                   container (typically 'root' or 0).
+#               id: int - User ID to map on host. User does not need to exist.
+#           length: int - Length (count) of user IDs to map. In a majority of
+#                   cases this is 1.
+#     comment: str - Comment for mapping. This is not added to file.
+#
+# os_cfg_subuid:
+#   - map: 'root:44:1'
+#     comment: 'GPU: map ID.'
+#   - map: 'root:300:1'
+#     comment: 'NFS: map ID.'
+#
+# Default: [].
+os_cfg_subuid: []
+
+# Manage subordinate group ID mapping.
+#
+# Authorizes a group ID to map ranges of group IDs from its namespace into
+# child namespaces. This effectively maps a group ID from the host system into
+# a container.
+#
+# Clusters require subgid to be the same on all hosts for NFS and migrations.
+#
+# os_cfg_subgid:
+#     list of dict - Subordinate group ID's.
+#   - map: str - Subordinate group ID line ({USER}:{ID}:{LENGTH}).
+#         Special Case:
+#             user: str or int - ID of the host user typically launching the
+#                   container (typically 'root' or 0).
+#               id: int - Group ID to map on host. Group does not need to
+#                   exist.
+#           length: int - Length (count) of group IDs to map. In a majority of
+#                   cases this is 1.
+#     comment: str - Comment for mapping. This is not added to file.
+#
+# os_cfg_subgid:
+#   - map: 'root:44:1'
+#     comment: 'GPU: map ID.'
+#   - map: 'root:300:1'
+#     comment: 'NFS: map ID.'
+#
+# Default: [].
+os_cfg_subgid: []
+
 # Set system skeleton files.
 #
 # Files will be copied from the ansible controller and replace existing

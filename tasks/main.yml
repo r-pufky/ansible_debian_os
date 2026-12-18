@@ -22,6 +22,9 @@
   when: os_cfg_pam_limits | length > 0
   ansible.builtin.import_tasks: 'pam_limits.yml'
 
+- name: 'Sub IDs'
+  ansible.builtin.import_tasks: 'sub_ids.yml'
+
 - name: 'Skeleton files'
   when: os_cfg_skeleton_files | length > 0
   ansible.builtin.import_tasks: 'skeleton_files.yml'

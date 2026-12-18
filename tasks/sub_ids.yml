@@ -1,0 +1,20 @@
+---
+###############################################################################
+# Manage subordinate ID mapping (/etc/subuid, /etc/subgid).
+###############################################################################
+
+- name: 'Sub IDs | update /etc/subuid'
+  ansible.builtin.copy:
+    dest: '/etc/subuid'
+    content: "{{ os_cfg_subuid | map(attribute='map') | join('\n') ~ '\n' }}"
+    owner: 'root'
+    group: 'root'
+    mode: '0644'
+
+- name: 'Sub IDs | update /etc/subgid'
+  ansible.builtin.copy:
+    dest: '/etc/subgid'
+    content: "{{ os_cfg_subgid | map(attribute='map') | join('\n') ~ '\n' }}"
+    owner: 'root'
+    group: 'root'
+    mode: '0644'
