@@ -14,9 +14,13 @@
 - name: 'MOTD'
   ansible.builtin.import_tasks: 'motd.yml'
 
-- name: 'Inotify limit'
-  when: os_cfg_inotify_limit >= 0
-  ansible.builtin.import_tasks: 'inotify_limit.yml'
+- name: 'Sysctl'
+  when: os_cfg_sysctl | length > 0
+  ansible.builtin.import_tasks: 'sysctl.yml'
+
+- name: 'PAM limits'
+  when: os_cfg_pam_limits | length > 0
+  ansible.builtin.import_tasks: 'pam_limits.yml'
 
 - name: 'Skeleton files'
   when: os_cfg_skeleton_files | length > 0

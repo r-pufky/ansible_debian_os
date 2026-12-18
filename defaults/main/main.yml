@@ -58,6 +58,53 @@ os_cfg_motd_extended_reboot_warning: 21
 # Default: 1048576.
 os_cfg_inotify_limit: 1048576
 
+# Set sysctl options.
+#
+# os_cfg_sysctl:
+#     list of dict - definitions for sysctl options.
+#   - name: str - name of sysctl option.
+#     value: str - sysctl option value.
+#     state: str - whether config should be managed or removed.
+#         Values:
+#           present: manage configuration
+#            absent: remove configuration
+#         Default: 'present'.
+#
+# os_cfg_sysctl:
+#   - name: 'fs.inotify.max_user_watches'
+#     value: '1048576'
+#     state: 'present'
+#
+# Default: []
+os_cfg_sysctl: []
+
+# Set PAM limits.
+#
+# os_cfg_pam_limits:
+#     list of dict - definitions for PAM limits.
+#   - domain: str - username, @groupname, wildcard, or UID/GID range.
+#     type: str - limit type.
+#         Values:
+#           soft: soft limit
+#           hard: hard limit
+#              -: soft and hard limit
+#         Default: '-'.
+#     resource: str - limit resource (e.g., nofile, nproc, memlock, core).
+#     value: str - limit value.
+#         Special Case:
+#           unlimited: No limit
+#            infinity: No limit
+#                  -1: No limit
+#
+# os_cfg_pam_limits:
+#   - domain: '*'
+#     type: 'soft'
+#     resource: 'nofile'
+#     value: '65536'
+#
+# Default: []
+os_cfg_pam_limits: []
+
 # Set system skeleton files.
 #
 # Files will be copied from the ansible controller and replace existing

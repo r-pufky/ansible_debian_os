@@ -1,0 +1,43 @@
+---
+###############################################################################
+# Manage sysctl.
+###############################################################################
+
+# TODO(forky): remove inotify custom var and use sysctl directly.
+- name: 'Sysctl | DEPRECATED | os_cfg_inotify_limit moved to os_cfg_sysctl'
+  when: os_cfg_inotify_limit != -1
+  block:
+    - name: 'Sysctl | 🛆 os_cfg_inotify_limit DEPRECATED 🛆'
+      ansible.builtin.debug:  # noqa no-handler immediate.
+        msg: |
+
+          🛆 os_cfg_inotify_limit moved to os_cfg_sysctl 🛆
+
+          os_cfg_sysctl manages sysctl settings in debian forky.
+
+          os_cfg_sysctl:
+            - name: 'fs.inotify.max_user_watches'
+              value: '1048576'
+              state: 'present'
+      changed_when: false
+
+    - name: '{{
+          "Sysctl | set fs.inotify.max_user_watches=" ~ os_cfg_inotify_limit
+        }}'
+      ansible.posix.sysctl:
+        name: 'fs.inotify.max_user_watches'
+        value: '{{ os_cfg_inotify_limit }}'
+        state: 'present'
+
+- name: 'Sysctl | set options'
+  loop: '{{ os_cfg_sysctl }}'
+  loop_control:
+    label: '{{
+        item.name ~ "=" ~ item.value ~ " (" ~ item.state | default("present") ~
+        ")"
+      }}'
+  when: os_cfg_sysctl | default([]) | length > 0
+  ansible.posix.sysctl:
+    name: '{{ item.name }}'
+    value: '{{ item.value | string }}'
+    state: '{{ item.state | default("present") }}'

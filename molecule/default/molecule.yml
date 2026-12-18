@@ -28,6 +28,16 @@ provisioner:
     group_vars:
       all:
         apt_srv_auto_grub_boot: true  # Testing VM only.
+        os_cfg_sysctl:
+          - name: 'fs.inotify.max_user_instances'
+            value: '1048576'
+            state: 'present'
+        os_cfg_pam_limits:
+          - domain: '*'
+            type: 'soft'
+            resource: 'nofile'
+            value: '65536'
+            state: 'present'
 platforms:
   - name: 'os-default'
     box: 'debian/trixie64'

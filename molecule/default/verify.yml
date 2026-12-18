@@ -73,6 +73,17 @@
 
           fs.inotify.max_user_watches: {{ os__test_inotify.stdout }}
 
+    - name: 'Verify | assert | PAM limit set'
+      ansible.builtin.include_role:
+        name: 'r_pufky.data.test'
+        tasks_from: 'lineinfile.yml'
+      vars:
+        test_name: 'Verify | assert | PAM limit set'
+        test_file: '/etc/security/limits.conf'
+        test_line: '*	soft	nofile	65536'  # noqa: no-tabs file is tabbed.
+        test_state: 'present'
+        test_diff: true
+
     - name: 'Verify | filesystem | query skeleton files'
       ansible.builtin.find:
         paths: '/etc/skel'
