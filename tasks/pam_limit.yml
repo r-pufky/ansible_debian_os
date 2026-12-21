@@ -3,14 +3,14 @@
 # Manage PAM limits (/etc/security/limits.conf).
 ###############################################################################
 
-- name: 'PAM limits | set options'
-  loop: '{{ os_cfg_pam_limits }}'
+- name: 'PAM limit | set options'
+  loop: '{{ os_cfg_pam_limit }}'
   loop_control:
     label: '{{
         item.domain ~ " " ~ item.type | default("-") ~ " " ~
         item.resource ~ "=" ~ item.value
       }}'
-  when: os_cfg_pam_limits | default([]) | length > 0
+  when: os_cfg_pam_limit | default([]) | length > 0
   community.general.pam_limits:
     domain: '{{ item.domain }}'
     limit_type: '{{ item.type | default("-") }}'

@@ -78,9 +78,9 @@ os_cfg_inotify_limit: 1048576
 # Default: []
 os_cfg_sysctl: []
 
-# Set PAM limits.
+# Set PAM limits (/etc/security/limits.conf).
 #
-# os_cfg_pam_limits:
+# os_cfg_pam_limit:
 #     list of dict - definitions for PAM limits.
 #   - domain: str - username, @groupname, wildcard, or UID/GID range.
 #     type: str - limit type.
@@ -96,16 +96,16 @@ os_cfg_sysctl: []
 #            infinity: No limit
 #                  -1: No limit
 #
-# os_cfg_pam_limits:
+# os_cfg_pam_limit:
 #   - domain: '*'
 #     type: 'soft'
 #     resource: 'nofile'
 #     value: '65536'
 #
 # Default: []
-os_cfg_pam_limits: []
+os_cfg_pam_limit: []
 
-# Manage subordinate user ID mapping.
+# Manage subordinate user ID mapping (/etc/subuid).
 #
 # Authorizes a user ID to map ranges of user IDs from its namespace into child
 # namespaces. This effectively maps a user ID from the host system into a
@@ -133,7 +133,7 @@ os_cfg_pam_limits: []
 # Default: [].
 os_cfg_subuid: []
 
-# Manage subordinate group ID mapping.
+# Manage subordinate group ID mapping (/etc/subgid).
 #
 # Authorizes a group ID to map ranges of group IDs from its namespace into
 # child namespaces. This effectively maps a group ID from the host system into

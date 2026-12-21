@@ -18,9 +18,9 @@
   when: os_cfg_sysctl | length > 0
   ansible.builtin.import_tasks: 'sysctl.yml'
 
-- name: 'PAM limits'
-  when: os_cfg_pam_limits | length > 0
-  ansible.builtin.import_tasks: 'pam_limits.yml'
+- name: 'PAM limit'
+  when: os_cfg_pam_limit | length > 0
+  ansible.builtin.import_tasks: 'pam_limit.yml'
 
 - name: 'Sub IDs'
   ansible.builtin.import_tasks: 'sub_ids.yml'

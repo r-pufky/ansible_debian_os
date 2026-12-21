@@ -32,7 +32,7 @@ provisioner:
           - name: 'fs.inotify.max_user_instances'
             value: '1048576'
             state: 'present'
-        os_cfg_pam_limits:
+        os_cfg_pam_limit:
           - domain: '*'
             type: 'soft'
             resource: 'nofile'
